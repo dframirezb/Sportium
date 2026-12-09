@@ -1,0 +1,13 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>HEADER (Ionic) · {{ title }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (hasError) {
+  <div class="ion-padding">
+    <ion-button expand="block" (click)="open()">Reintentar</ion-button>
+  </div>
+  }
+</ion-content>

@@ -76,3 +76,5 @@ Thumbs.db
 /playwright/.cache/
 /.vscode/extensions.json
 /.vscode/settings.json
+/android/
+/.npmrc

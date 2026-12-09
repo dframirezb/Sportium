@@ -1,7 +1,9 @@
 import { Component, EnvironmentInjector, inject } from '@angular/core';
 import { IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { triangle, ellipse, square } from 'ionicons/icons';
+import { dice, disc, football, gift, home, radio, trophy } from 'ionicons/icons';
+
+import { TABS } from './tabs.config';
 
 @Component({
   selector: 'app-tabs',
@@ -11,8 +13,9 @@ import { triangle, ellipse, square } from 'ionicons/icons';
 })
 export class TabsPage {
   public environmentInjector = inject(EnvironmentInjector);
+  public readonly tabs = TABS;
 
   constructor() {
-    addIcons({ triangle, ellipse, square });
+    addIcons({ dice, disc, football, gift, home, radio, trophy });
   }
 }
