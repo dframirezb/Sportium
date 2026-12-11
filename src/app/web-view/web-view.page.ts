@@ -1,7 +1,7 @@
 import { Component, ElementRef, HostListener, inject, viewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { InAppBrowser, ToolBarType } from '@capgo/capacitor-inappbrowser';
-import { IonButton, IonContent, IonHeader, IonTitle, IonToolbar } from '@ionic/angular';
+import { IonButton, IonButtons, IonContent, IonHeader, IonMenuButton, IonTitle, IonToolbar } from '@ionic/angular';
 
 import { buildSportiumUrl } from '../sportium-url';
 
@@ -9,7 +9,7 @@ import { buildSportiumUrl } from '../sportium-url';
   selector: 'app-web-view',
   templateUrl: 'web-view.page.html',
   styleUrls: ['web-view.page.scss'],
-  imports: [IonContent, IonButton, IonHeader, IonToolbar, IonTitle],
+  imports: [IonContent, IonButton, IonButtons, IonHeader, IonMenuButton, IonToolbar, IonTitle],
 })
 export class WebViewPage {
   private readonly content = viewChild.required(IonContent, { read: ElementRef });
@@ -33,6 +33,24 @@ export class WebViewPage {
   onResize(): void {
     if (this.isOpen) {
       void InAppBrowser.updateDimensions(this.dimensions()).catch(() => undefined);
+    }
+  }
+
+  // The native webview is drawn above the Ionic layer, so while the menu is open it is sent behind a transparent Ionic layer.
+  @HostListener('document:ionWillOpen', ['$event'])
+  async onMenuWillOpen(event: Event): Promise<void> {
+    if (!this.isOpen || (event.target as HTMLElement).tagName !== 'ION-MENU') {
+      return;
+    }
+    document.documentElement.classList.add('web-view-behind');
+    await InAppBrowser.sendToBack().catch(() => undefined);
+  }
+
+  @HostListener('document:ionWillClose', ['$event'])
+  async onMenuWillClose(event: Event): Promise<void> {
+    if (this.isOpen && (event.target as HTMLElement).tagName === 'ION-MENU') {
+      await InAppBrowser.bringToFront().catch(() => undefined);
+      document.documentElement.classList.remove('web-view-behind');
     }
   }
 

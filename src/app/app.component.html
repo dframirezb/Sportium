@@ -1,3 +1,23 @@
 <ion-app>
-  <ion-router-outlet></ion-router-outlet>
+  <ion-menu contentId="main-content" menuId="main-menu" type="overlay">
+    <ion-header>
+      <ion-toolbar color="danger">
+        <ion-title>Sportium</ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <ion-list>
+        @for (tab of tabs; track tab.id) {
+        <ion-menu-toggle menu="main-menu" autoHide="false">
+          <ion-item [routerLink]="['/tabs', tab.id]" detail="false">
+            <ion-icon slot="start" [name]="tab.icon" aria-hidden="true"></ion-icon>
+            {{ tab.label }}
+          </ion-item>
+        </ion-menu-toggle>
+        }
+      </ion-list>
+    </ion-content>
+  </ion-menu>
+
+  <ion-router-outlet id="main-content"></ion-router-outlet>
 </ion-app>

@@ -1,7 +1,7 @@
 import { Component, EnvironmentInjector, inject } from '@angular/core';
 import { IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { dice, disc, football, gift, home, radio, trophy } from 'ionicons/icons';
+import { dice, disc, football, gift, radio, trophy } from 'ionicons/icons';
 
 import { TABS } from './tabs.config';
 
@@ -16,6 +16,6 @@ export class TabsPage {
   public readonly tabs = TABS;
 
   constructor() {
-    addIcons({ dice, disc, football, gift, home, radio, trophy });
+    addIcons({ dice, disc, football, gift, radio, trophy });
   }
 }

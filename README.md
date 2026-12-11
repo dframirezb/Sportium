@@ -27,6 +27,10 @@ entre el header y los tabs. Se cierra al salir del tab y se reposiciona (`update
 | Layout | Parte del DOM de Ionic. | Es una **capa nativa por encima** de la app: se coloca midiendo `ion-content`; cualquier overlay Ionic (modales, toasts) queda detrás. En rotación/teclado hay que reposicionar. |
 | Navegador web (`ng serve`) | Bloqueado por CSP. | El plugin solo hace `window.open` (pestaña nueva); el embebido solo funciona en dispositivo/emulador. |
 
+**Menú lateral (`ion-menu`)**: como el webview es una capa nativa, el menú quedaría detrás. Al abrir el menú se llama a
+`sendToBack()` (el webview pasa detrás de la capa Ionic, que se vuelve transparente con la clase `web-view-behind`) y al cerrarlo a
+`bringToFront()`. Así la página queda a su tamaño real y el menú se dibuja encima. Verificado solo en Android; en iOS no probado.
+
 Alternativa solo-Android probada en teoría: `server.hostname = 'app.sportium.es'` en `capacitor.config.ts` haría que
 el origen coincida con `*.sportium.es` y permitiría el iframe, pero en iOS el esquema no puede ser `https`, así que no es multiplataforma.
 

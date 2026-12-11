@@ -6,7 +6,6 @@ export interface TabConfig {
 }
 
 export const TABS: TabConfig[] = [
-  { id: 'home', label: 'Home', icon: 'home', path: '/' },
   { id: 'casino', label: 'Casino', icon: 'dice', path: '/casino' },
   { id: 'slots', label: 'Slots', icon: 'disc', path: '/slots' },
   { id: 'live-roulette', label: 'Ruleta en vivo', icon: 'radio', path: '/ruleta-en-vivo' },
