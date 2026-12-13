@@ -8,12 +8,12 @@
     <ion-content>
       <ion-list>
         @for (tab of tabs; track tab.id) {
-        <ion-menu-toggle menu="main-menu" autoHide="false">
-          <ion-item [routerLink]="['/tabs', tab.id]" detail="false">
-            <ion-icon slot="start" [name]="tab.icon" aria-hidden="true"></ion-icon>
-            {{ tab.label }}
-          </ion-item>
-        </ion-menu-toggle>
+          <ion-menu-toggle menu="main-menu" autoHide="false">
+            <ion-item [routerLink]="['/tabs', tab.id]" detail="false">
+              <ion-icon slot="start" [name]="tab.icon" aria-hidden="true"></ion-icon>
+              {{ tab.label }}
+            </ion-item>
+          </ion-menu-toggle>
         }
       </ion-list>
     </ion-content>

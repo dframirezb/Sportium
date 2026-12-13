@@ -42,9 +42,16 @@ html.web-view-behind {
   body,
   ion-app,
   ion-router-outlet,
-  .ion-page,
-  ion-content {
+  ion-router-outlet .ion-page,
+  ion-router-outlet ion-content {
     --background: transparent !important;
     background: transparent !important;
   }
+}
+
+ion-modal.login-modal {
+  --width: 90%;
+  --height: auto;
+  --border-radius: 16px;
+  --background: #fff;
 }

@@ -1,0 +1,32 @@
+<div class="login">
+  <button class="login__close" type="button" aria-label="Cerrar" (click)="close()">
+    <ion-icon name="close"></ion-icon>
+  </button>
+
+  <form (ngSubmit)="close('login')">
+    <ion-input
+      name="username"
+      label="Email o nombre de usuario"
+      label-placement="floating"
+      autocomplete="username"
+      [(ngModel)]="username"
+    ></ion-input>
+    <ion-input
+      name="password"
+      type="password"
+      label="Contraseña"
+      label-placement="floating"
+      autocomplete="current-password"
+      [(ngModel)]="password"
+    >
+      <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+    </ion-input>
+
+    <ion-button class="login__enter" type="submit" color="success">ENTRAR</ion-button>
+    <a class="login__forgot">¿Olvidaste tu contraseña?</a>
+  </form>
+
+  <hr />
+  <h3>¿Aún no tienes una cuenta?</h3>
+  <ion-button class="login__register" fill="outline" color="dark" (click)="close('register')">REGÍSTRATE</ion-button>
+</div>

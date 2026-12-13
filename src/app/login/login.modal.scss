@@ -1,0 +1,66 @@
+:host {
+  display: block;
+}
+
+.login {
+  position: relative;
+  padding: 56px 28px 28px;
+  text-align: center;
+  background: #fff;
+  color: #222;
+
+  &__close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: none;
+    border: 0;
+    font-size: 28px;
+    color: #666;
+  }
+
+  form {
+    border-top: 2px solid #c5000f;
+    padding-top: 8px;
+  }
+
+  ion-input {
+    --highlight-color-focused: #2f80ed;
+    text-align: left;
+    border-bottom: 1px solid #aaa;
+    margin-top: 12px;
+
+    &.has-focus {
+      border-bottom-color: #2f80ed;
+    }
+  }
+
+  &__enter {
+    margin: 28px auto 12px;
+    display: block;
+    width: 60%;
+    font-weight: 700;
+  }
+
+  &__forgot {
+    color: #4f9e2d;
+  }
+
+  hr {
+    margin: 20px 0 28px;
+    border: 0;
+    border-top: 2px solid #ddd;
+  }
+
+  h3 {
+    margin: 0 0 20px;
+    font-weight: 700;
+  }
+
+  &__register {
+    width: 60%;
+    --color: #000;
+    --border-color: #000;
+    font-weight: 700;
+  }
+}
